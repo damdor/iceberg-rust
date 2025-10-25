@@ -1,0 +1,44 @@
+# Apache Iceberg Rust - Write Operations Extension
+# 
+# This fork extends apache/iceberg-rust with write capabilities:
+# - APPEND operations
+# - UPSERT operations  
+# - OVERWRITE operations
+# - Transaction support
+#
+# 100% PyIceberg-aligned implementation
+# Ready for contribution to apache/iceberg-rust
+
+[workspace]
+members = [
+    "crates/iceberg",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.8.0"
+edition = "2021"
+homepage = "https://iceberg.apache.org/"
+rust-version = "1.75.0"
+
+[workspace.dependencies]
+# Core dependencies (match Apache's versions)
+async-trait = "0.1"
+futures = "0.3"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+
+# Arrow/Parquet (CRITICAL for statistics extraction)
+arrow = "53.0"
+arrow-array = "53.0"
+arrow-schema = "53.0"
+parquet = "53.0"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Testing
+criterion = "0.5"

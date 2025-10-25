@@ -1,0 +1,44 @@
+[package]
+name = "iceberg"
+version.workspace = true
+edition.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+license = "Apache-2.0"
+description = "Apache Iceberg Rust implementation with write operations"
+repository = "https://github.com/resurs-internal/iceberg-rust"
+keywords = ["iceberg", "data-lake", "analytics", "parquet", "apache"]
+categories = ["database"]
+
+[dependencies]
+# Async
+async-trait.workspace = true
+futures.workspace = true
+tokio.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+
+# Arrow/Parquet (CRITICAL for write operations)
+arrow.workspace = true
+arrow-array.workspace = true
+arrow-schema.workspace = true
+parquet.workspace = true
+
+# Error handling
+anyhow.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+criterion.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+[lib]
+name = "iceberg"
+path = "src/lib.rs"
+
+[[bench]]
+name = "writer_bench"
+harness = false
